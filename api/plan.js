@@ -15,7 +15,7 @@ Household: ${family.join(', ') || 'no sensitive members'}; commute: ${clean(b.co
 Reply in ${LANGS[b.lang] || 'English'} with JSON only: {"routine":[{"text":"","impact":""}],"indoorHacks":[...],"alternatives":[...]}.
 Give 3 items per list. Each "impact" explains the direct effect of the choice and must start with "Estimate:". No medical claims.`;
   try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }),
