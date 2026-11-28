@@ -1,0 +1,5 @@
+export const T = {
+  en: { city: 'City', family: 'Who is at home?', kids: 'Children', elders: 'Elders', asthma: 'Asthma or allergy', commute: 'Daily commute', home: 'Home', go: 'Get my plan', routine: 'Daily routine', indoor: 'Indoor air hacks', alt: 'Sustainable alternatives', note: 'General guidance, not medical advice.', loading: 'Checking air and building your plan…', manual: 'Live data unavailable. Enter today\u2019s AQI manually:' },
+  hi: { city: 'शहर', family: 'घर में कौन है?', kids: 'बच्चे', elders: 'बुज़ुर्ग', asthma: 'अस्थमा या एलर्जी', commute: 'रोज़ का सफ़र', home: 'घर', go: 'मेरा प्लान दिखाओ', routine: 'दिनचर्या', indoor: 'घर के अंदर की हवा', alt: 'टिकाऊ विकल्प', note: 'सामान्य सलाह, चिकित्सा सलाह नहीं।', loading: 'हवा जाँच रहे हैं…', manual: 'लाइव डेटा उपलब्ध नहीं। आज का AQI खुद डालें:' },
+  pa: { city: 'ਸ਼ਹਿਰ', family: 'ਘਰ ਵਿੱਚ ਕੌਣ ਹੈ?', kids: 'ਬੱਚੇ', elders: 'ਬਜ਼ੁਰਗ', asthma: 'ਦਮਾ ਜਾਂ ਐਲਰਜੀ', commute: 'ਰੋਜ਼ ਦਾ ਸਫ਼ਰ', home: 'ਘਰ', go: 'ਮੇਰਾ ਪਲਾਨ ਦਿਖਾਓ', routine: 'ਰੋਜ਼ਾਨਾ ਰੁਟੀਨ', indoor: 'ਘਰ ਅੰਦਰ ਦੀ ਹਵਾ', alt: 'ਟਿਕਾਊ ਵਿਕਲਪ', note: 'ਆਮ ਸਲਾਹ, ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ।', loading: 'ਹਵਾ ਜਾਂਚ ਰਹੇ ਹਾਂ…', manual: 'ਲਾਈਵ ਡਾਟਾ ਨਹੀਂ ਮਿਲਿਆ। ਅੱਜ ਦਾ AQI ਖੁਦ ਭਰੋ:' },
+};

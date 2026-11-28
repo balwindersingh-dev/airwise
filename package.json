@@ -1,0 +1,8 @@
+{
+  "name": "airwise",
+  "version": "1.0.0",
+  "description": "GenAI assistant for low-emission routines during winter smog",
+  "type": "module",
+  "scripts": { "dev": "vercel dev", "test": "node --test" },
+  "license": "MIT"
+}

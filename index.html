@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirWise: smog-smart routines for your family</title>
+<style>
+:root{--ink:#1c2b2e;--paper:#edf1ec;--card:#fbfcfa;--line:#c3cec8;--accent:#0b5c5c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#e6eeea;--paper:#142022;--card:#1c2e31;--line:#35484b;--accent:#6fd0c8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 2.4rem/1.1 Georgia,"Times New Roman",serif;margin:.2em 0}
+.lead{margin:0 0 20px;max-width:56ch}
+.langs{display:flex;gap:8px;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+.langs button{padding:6px 14px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+form,.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+fieldset{border:0;padding:0;margin:10px 0}
+legend{font-weight:600}
+fieldset label{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin-right:14px}
+.go{margin-top:14px;padding:12px 20px;border:0;border-radius:6px;background:var(--accent);color:var(--paper);font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.gauge{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:14px;border-left:10px solid var(--c);background:var(--card);border-radius:8px}
+.gauge b{font:700 3.4rem/1 Georgia,serif;color:var(--c)}
+.gauge span{font-size:1.05rem}
+ul{padding-left:18px}li{margin-bottom:10px}
+small{display:block;opacity:.8}
+.note,#status{font-size:.9rem}#status{color:#b3261e;min-height:1.3em}
+@media (prefers-color-scheme:dark){#status{color:#ff9d94}}
+</style>
+</head>
+<body>
+<main>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">English</button>
+    <button data-lang="hi" aria-pressed="false">हिन्दी</button>
+    <button data-lang="pa" aria-pressed="false">ਪੰਜਾਬੀ</button>
+  </div>
+  <h1>AirWise</h1>
+  <p class="lead">Live air quality for your city, turned into a plan for your family: when to go out, how to clean indoor air, and greener ways to get around.</p>
+  <form id="form" novalidate>
+    <label for="city" data-t="city">City</label>
+    <input id="city" type="text" autocomplete="address-level2" placeholder="Ludhiana" required>
+    <fieldset><legend data-t="family">Who is at home?</legend>
+      <label><input type="checkbox" name="family" value="children"> <span data-t="kids">Children</span></label>
+      <label><input type="checkbox" name="family" value="elders"> <span data-t="elders">Elders</span></label>
+      <label><input type="checkbox" name="family" value="asthma or allergy"> <span data-t="asthma">Asthma or allergy</span></label>
+    </fieldset>
+    <label for="commute" data-t="commute">Daily commute</label>
+    <select id="commute"><option>walk</option><option>bike</option><option>car</option><option>bus</option><option>metro</option></select>
+    <label for="home" data-t="home">Home</label>
+    <select id="home"><option>apartment</option><option>independent house</option></select>
+    <button class="go" type="submit" data-t="go">Get my plan</button>
+  </form>
+  <div id="manual" class="card" hidden>
+    <label for="manualAqi">AQI (0-500)</label>
+    <input id="manualAqi" type="number" min="0" max="500">
+    <button id="manualGo" class="go" type="button">OK</button>
+  </div>
+  <p id="status" role="alert"></p>
+  <div id="result" aria-live="polite"></div>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
