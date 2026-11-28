@@ -28,7 +28,7 @@ Give 3 items per list. Each "impact" explains the direct effect of the choice an
     const plan = JSON.parse(data.candidates[0].content.parts[0].text);
     if (!['routine', 'indoorHacks', 'alternatives'].every((k) => Array.isArray(plan[k]))) throw new Error('Bad shape');
     return res.status(200).json(plan);
-  } catch {
+  } catch (e) { console.error('plan error:', e.message);
     return res.status(502).json({ error: 'Plan generation failed' });
   }
 }
