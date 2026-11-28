@@ -20,7 +20,10 @@ Give 3 items per list. Each "impact" explains the direct effect of the choice an
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }),
     });
-    if (!r.ok) throw new Error(`Gemini ${r.status}`);
+    if (!r.ok) {
+      const body = await r.text();
+      throw new Error(`Gemini ${r.status}: ${body.slice(0, 300)}`);
+    }
     const data = await r.json();
     const plan = JSON.parse(data.candidates[0].content.parts[0].text);
     if (!['routine', 'indoorHacks', 'alternatives'].every((k) => Array.isArray(plan[k]))) throw new Error('Bad shape');
